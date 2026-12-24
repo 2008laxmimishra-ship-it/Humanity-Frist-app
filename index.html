@@ -1,89 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1457a6">
-<title>Humanity First AI — v1.4</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1457c5">
+<title>Humanity First AI v1.5</title>
 <style>
-:root{--blue:#1457a6;--blue2:#2878d0;--bg:#f3f7fc;--card:#fff;--ink:#17263b;--muted:#64748b;--line:#dce6f2;--green:#147d55}
+:root{--blue:#1457c5;--deep:#0c347d;--bg:#f3f7ff;--ink:#14213d;--muted:#64748b;--line:#dbe5f5;--white:#fff;--green:#16845b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#104987,#2878d0);color:white;padding:24px 18px 20px}
-.wrap{max-width:850px;margin:auto}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#e5f0ff}
-nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
-nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 13px;color:var(--ink);font-weight:650}
-nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
-main{max-width:850px;margin:18px auto;padding:0 14px 35px}.panel{display:none}.panel.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 14px;box-shadow:0 3px 12px #16365b0a}
-h2{font-size:21px;margin:0 0 9px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
-button,.btn{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:700}
-.secondary{background:#eef5ff;color:var(--blue);border:1px solid #cfe0f6;border-radius:10px;padding:10px 13px;font-weight:650}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8e7;border-radius:10px;font:inherit;background:#fff;color:var(--ink);margin:5px 0 10px}
-textarea{min-height:85px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.chatlog{display:flex;flex-direction:column;gap:9px;margin:12px 0;max-height:330px;overflow:auto}
-.msg{padding:10px 12px;border-radius:13px;max-width:92%;white-space:pre-wrap}.user{align-self:flex-end;background:#e1efff}.bot{align-self:flex-start;background:#f0f4f8}
-.pill{display:inline-block;background:#e8f2ff;color:#1457a6;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
-ul{padding-left:21px}li{margin:6px 0}.task{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.task span{flex:1}.done{text-decoration:line-through;color:var(--muted)}
-.notice{border-left:4px solid #e1a12b;background:#fff8e8;padding:11px 13px;border-radius:8px;font-size:14px}
+header{background:linear-gradient(135deg,var(--deep),#2878ed);color:white;padding:22px 18px 18px}
+.wrap{max-width:850px;margin:auto}h1{font-size:25px;margin:0 0 5px}header p{margin:0;opacity:.9}.version{font-size:12px;opacity:.8;margin-top:8px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;border-radius:22px;padding:10px 14px;background:#edf3ff;color:var(--deep);font-weight:650;white-space:nowrap}
+nav button.active{background:var(--blue);color:white}
+main{max-width:850px;margin:16px auto;padding:0 13px 35px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #183c7010}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+.hero{background:linear-gradient(135deg,#e5efff,#fff);border-color:#c8dcff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.tile{padding:14px;border-radius:14px;background:#f4f8ff;border:1px solid var(--line)}
+.tile b{display:block;margin:5px 0}
+button,.btn{cursor:pointer} .primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
+.secondary{background:#edf3ff;color:var(--deep);border:1px solid #cbdcf8;border-radius:11px;padding:10px 13px;font-weight:650}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:white;color:var(--ink);margin:6px 0}
+textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.chatbox{height:340px;overflow-y:auto;background:#f8fbff;border:1px solid var(--line);border-radius:13px;padding:10px;margin:10px 0}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:8px 0;white-space:pre-wrap;line-height:1.4}
+.bot{background:#e8f1ff;border:1px solid #d4e4ff}.user{background:#dff5ea;margin-left:auto}
+small{color:var(--muted)}.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.task span{flex:1}.done{text-decoration:line-through;color:#8290a5}
+.option{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0}.option input{width:auto;margin-right:8px}
+.notice{background:#fff8e6;border:1px solid #f2dfaa;border-radius:12px;padding:12px;font-size:13px;color:#74520a}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(min-width:650px){header{padding:30px 24px}main{padding:0 20px 40px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Humanity First AI</h1><p>Intelligence with Humanity. · Version 1.4</p></div></header>
-<nav aria-label="Main navigation">
-<button class="active" data-tab="home">Home</button><button data-tab="chat">AI Chat</button><button data-tab="safety">Safety</button><button data-tab="learn">Learning</button><button data-tab="planner">Study Planner</button><button data-tab="privacy">Privacy</button>
+<header><div class="wrap"><h1>💙 Humanity First AI</h1><p>Intelligence with Humanity.</p><div class="version">Version 1.5 · Hindi + English · Learning & Safety Demo</div></div></header>
+<nav>
+<button class="active" data-tab="home">🏠 Home</button><button data-tab="chat">💬 AI Chat</button><button data-tab="safety">🛡️ Safety</button><button data-tab="learn">📚 Learning</button><button data-tab="planner">🗓️ Planner</button><button data-tab="privacy">🔒 Privacy</button>
 </nav>
 <main>
 <section id="home" class="panel active">
-<div class="card"><span class="pill">Human welfare</span><span class="pill">Child safety</span><span class="pill">Privacy</span><h2>Welcome to Humanity First AI</h2><p>A learning-focused demo designed around kindness, safety, fairness and responsible information.</p><p class="muted">Choose a section above to explore the prototype.</p></div>
-<div class="card"><h3>Our five safety principles</h3><ul><li>Child Safety</li><li>Privacy Protection</li><li>Truth & Verification</li><li>Fairness & Respect</li><li>Responsible Responses</li></ul></div>
-<div class="notice"><b>Prototype notice:</b> This is a static demo. Chat replies are rule-based examples, not generated by a real AI model. It does not monitor social media or provide emergency services.</div>
+<div class="card hero"><h2>Welcome! Namaste 👋</h2><p>Ek helpful learning companion jo safety, kindness, privacy aur responsible learning ko priority deta hai.</p><button class="primary" onclick="showTab('chat')">Chat shuru karo</button></div>
+<div class="grid">
+<div class="tile">💬<b>Helpful Chat</b><small>Common topics par guided replies</small></div>
+<div class="tile">🛡️<b>Safety First</b><small>Online safety reminders</small></div>
+<div class="tile">📖<b>Learn & Practice</b><small>Quick knowledge quiz</small></div>
+<div class="tile">🎯<b>Study Planner</b><small>Apne tasks organize karo</small></div>
+</div>
+<div class="card"><h3>Our 5 safety principles</h3><p>Child Safety · Privacy Protection · Truth & Verification · Fairness & Respect · Responsible Responses</p></div>
+<div class="notice">Honest note: Ye v1.5 ek rule-based demo hai, real AI service nahi. Isme live internet fact-checking, social-media monitoring ya guaranteed protection nahi hai.</div>
 </section>
+
 <section id="chat" class="panel">
-<div class="card"><h2>Smart Demo AI Chat</h2><p class="muted">Ask a general question. This demo uses simple topic rules and does not send your message to a server.</p>
-<div class="chatlog" id="chatlog"><div class="msg bot">Hello! I’m the Humanity First AI demo. You can ask about online safety, privacy, misinformation, studying or respectful communication.</div></div>
-<label for="chatinput">Your message</label><textarea id="chatinput" placeholder="Type a question…"></textarea><div class="row"><button class="primary" id="send">Send message</button><button class="secondary" id="clearChat">Clear chat</button></div>
-<p class="muted">Please do not enter passwords, OTPs, addresses, phone numbers or other private information.</p></div>
+<div class="card"><h2>💬 Humanity Chat</h2><p class="muted">Hindi, English ya Hinglish mein likho. Personal details, passwords, OTP ya address share mat karo.</p>
+<div id="chatbox" class="chatbox"><div class="msg bot">Namaste! Main Humanity First AI demo hoon. Privacy, online safety, fake news, study ya respect ke baare mein pooch sakte ho. 😊</div></div>
+<div class="row"><input id="chatInput" placeholder="Apna message likho..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">Send</button></div>
+<div class="row"><button class="secondary" onclick="quick('How can I stay safe online?')">Online safety</button><button class="secondary" onclick="quick('How do I check fake news?')">Fake news</button></div>
+</div>
 </section>
+
 <section id="safety" class="panel">
-<div class="card"><h2>Safety Dashboard</h2><h3>Child online safety</h3><p>Do not share your home address, school details, passwords, OTPs or private photos with strangers. If someone pressures or threatens you, stop replying, block/report them and speak with a trusted adult.</p><h3>Privacy protection</h3><p>Use unique passwords, enable two-step verification where available, and check app permissions. Never share a verification code with anyone.</p><h3>Fake-news awareness</h3><p>Check the original source, date, author and supporting evidence. Compare reliable independent sources. If unsure, do not forward it as fact.</p><h3>Cyberbullying support</h3><p>Save relevant evidence safely, avoid retaliating, use block/report tools and tell a trusted adult or responsible support person.</p></div>
+<div class="card"><h2>🛡️ Safety Center</h2><div class="tile"><b>🔐 Privacy</b><p>Strong, unique passwords use karo. OTP, password aur private photos kisi ke saath share mat karo.</p></div>
+<div class="tile"><b>🧑‍🤝‍🧑 Unknown people</b><p>Online strangers ko home address, school details, live location ya personal information mat do. Pressure ya threat feel ho toh trusted adult ko batao.</p></div>
+<div class="tile"><b>📰 Information check</b><p>Shocking post ko share karne se pehle source, date aur trusted news sources check karo.</p></div>
+<div class="tile"><b>💬 Cyberbullying</b><p>Respectful raho. Hurtful messages ka jawab dene ke bajay platform tools use karo aur trusted adult se help lo.</p></div>
+<div class="tile"><b>🧠 Wellbeing</b><p>Screen break lo, sleep aur offline activities ko bhi time do.</p></div></div>
 </section>
+
 <section id="learn" class="panel">
-<div class="card"><h2>Learning Assistant</h2><p>Try this short knowledge check. Select an answer and check it.</p><div id="quiz"><h3 id="question"></h3><div id="answers"></div><p id="feedback" class="muted" aria-live="polite"></p><button class="primary" id="nextQ">Next question</button></div><p class="muted" id="score">Questions answered correctly: 0</p></div>
+<div class="card"><h2>📚 Learning Quiz</h2><p class="muted">3 quick questions. Har jawab ke baad apna score dekho.</p>
+<div id="quiz"></div><button class="primary" onclick="checkQuiz()">Check my score</button><p id="quizResult" aria-live="polite"></p><button class="secondary" onclick="resetQuiz()">Try again</button></div>
 </section>
+
 <section id="planner" class="panel">
-<div class="card"><h2>Study Planner</h2><p class="muted">Tasks are saved only in this browser on this device using local storage. Clearing browser data may erase them.</p><label for="taskInput">New study task</label><input id="taskInput" placeholder="e.g. Revise science chapter 2"><button class="primary" id="addTask">Add task</button><div id="tasks"></div><button class="secondary" id="clearTasks">Delete all tasks</button></div>
+<div class="card"><h2>🗓️ Study Planner</h2><p class="muted">Chhote, realistic tasks add karo. Tasks sirf isi browser/device mein save honge.</p>
+<input id="taskInput" placeholder="Example: Revise science chapter"><button class="primary" onclick="addTask()">Add task</button>
+<div id="taskList"></div><button class="secondary" onclick="clearTasks()">Clear all tasks</button></div>
 </section>
+
 <section id="privacy" class="panel">
-<div class="card"><h2>Privacy & Transparency</h2><ul><li>This prototype does not create accounts.</li><li>Chat messages stay in the current page and are not saved by this demo.</li><li>Study tasks are stored locally in this browser only.</li><li>Do not enter sensitive personal information.</li><li>No social-media accounts are connected or monitored.</li></ul><div class="notice">A public website means its pages and code can be viewed by others. Never place private information, passwords or API keys in the website files.</div></div>
+<div class="card"><h2>🔒 Privacy & Transparency</h2><ul><li>Is demo mein account/login nahi hai.</li><li>Chat messages server par send ya save nahi hote.</li><li>Study tasks browser ke local storage mein save hote hain.</li><li>Clear all tasks button se planner data mita sakte ho.</li><li>Is app mein social media accounts se koi connection nahi hai.</li></ul>
+<div class="notice">Public website par apna phone number, address, school details, passwords ya kisi aur ki private information publish mat karo. Online project ko trusted adult ke saath review karo.</div></div>
 </section>
+<footer>Humanity First AI v1.5 · Built around human welfare, safety, learning and respect.</footer>
 </main>
-<footer>Humanity First AI v1.4 · Intelligence with Humanity</footer>
 <script>
-const $=s=>document.querySelector(s);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
-function reply(t){
- const s=t.toLowerCase();
- if(/password|otp|one.time|verification code|पासवर्ड|ओटीपी/.test(s)) return "Privacy tip: Never share your password or OTP with anyone, including someone claiming to be support. If you already shared one, change the password through the official app/site and tell a trusted adult.";
- if(/address|stranger|unknown person|phone number|घर का पता|अनजान/.test(s)) return "Online safety: Do not share your home address, phone number, school details or live location with strangers. If someone pressures you, stop replying, block/report them and speak with a trusted adult.";
- if(/fake news|news|rumour|rumor|misinformation|फेक न्यूज़|अफवाह/.test(s)) return "Truth check: Look for the original source, publication date and evidence. Compare at least two reliable independent sources. If you cannot verify it, do not forward it as confirmed fact.";
- if(/bully|cyberbully|harass|insult|धमकी|बुली/.test(s)) return "You deserve respectful treatment. Avoid retaliating, keep relevant evidence safe, block/report the account and talk to a trusted adult or responsible support person.";
- if(/study|homework|exam|पढ़ाई|होमवर्क|परीक्षा/.test(s)) return "Study suggestion: Choose one small topic, study for 20–25 minutes, take a short break, then test yourself with 3 questions. Ask a teacher or trusted adult if you feel stuck.";
- if(/religion|caste|race|community|धर्म|जाति/.test(s)) return "Respect principle: Discuss ideas respectfully, avoid stereotypes and judge people as individuals. Disagreement is okay; harassment or discrimination is not.";
- if(/hello|hi|नमस्ते|हेलो/.test(s)) return "Hello! How can I help you learn, check information or stay safer online today?";
- return "Thanks for your question. This demo has limited topic-based replies, so it may not understand everything. Try asking about online safety, privacy, fake news, cyberbullying or study tips. For important decisions, verify information with reliable sources and a trusted adult.";
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function quick(t){document.getElementById('chatInput').value=t;sendChat()}
+function answer(q){
+ const s=q.toLowerCase();
+ if(/password|otp|pin|account|hack|पासवर्ड|ओटीपी/.test(s))return "🔐 Privacy tip: Apna password, OTP ya PIN kisi ko mat do. Har account ke liye alag strong password rakho aur two-step verification on karo. Agar account compromise lagta hai, trusted adult ke saath official app/site se help lo.";
+ if(/stranger|address|location|school|unknown|अजनबी|पता/.test(s))return "🧑‍🤝‍🧑 Safety tip: Online strangers ko address, school, live location ya personal details share mat karo. Agar koi pressure, threat ya uncomfortable request kare, conversation stop karke trusted adult ko batao.";
+ if(/fake|news|rumour|rumor|fact|सच|फेक/.test(s))return "📰 Fake news check: (1) Original source dekho, (2) date check karo, (3) trusted independent sources se compare karo, (4) emotional headline dekhkar turant share mat karo. Main is demo mein live fact-check nahi kar sakta.";
+ if(/bully|tease|harass|abuse|धमकी|बुली/.test(s))return "💙 Cyberbullying: Kisi ko insult ya threaten mat karo. Agar tum target ho, trusted adult ko batao, platform ke block/report options dekho, aur zarurat par evidence safe rakho. Tumhe akela handle karna zaroori nahi.";
+ if(/study|homework|exam|पढ़|पadh|revision|math|science/.test(s))return "📚 Study tip: 20–25 minute ka focused session rakho, phir short break lo. Topic ko chhote parts mein baanto aur end mein bina dekhe 3 points recall karo. Planner tab mein task add kar sakte ho.";
+ if(/religion|caste|race|culture|respect|धर्म|जाति/.test(s))return "🤝 Respect matters: Har person aur community ke saath dignity se pesh aao. Disagreement ho sakta hai, lekin stereotypes, hate ya harassment theek nahi. Kisi claim ko evidence aur context ke saath samjho.";
+ if(/hello|hi|hey|namaste|नमस्ते/.test(s))return "Namaste! 😊 Aaj kis cheez mein help chahiye—online safety, privacy, fake news ya study?";
+ if(/thank|धन्यवाद|shukriya/.test(s))return "You're welcome! 😊 Yaad rakho: think carefully, stay kind, and protect privacy.";
+ return "Main is demo mein common topics par help kar sakta hoon: online privacy, passwords/OTPs, strangers, fake news, cyberbullying, respect aur study planning. Apna sawal in topics mein se kisi par poochho. Note: main live internet verify nahi karta.";
 }
-function send(){const input=$('#chatinput'),t=input.value.trim();if(!t)return;const log=$('#chatlog');const u=document.createElement('div');u.className='msg user';u.textContent=t;log.append(u);const a=document.createElement('div');a.className='msg bot';a.textContent=reply(t);log.append(a);input.value='';log.scrollTop=log.scrollHeight;}
-$('#send').addEventListener('click',send);$('#chatinput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('#clearChat').addEventListener('click',()=>{$('#chatlog').innerHTML='<div class="msg bot">Chat cleared. What would you like to explore?</div>'});
-const questions=[{q:"What should you do before forwarding a surprising news claim?",a:["Forward it quickly","Check the source and evidence","Trust the headline only"],c:1,e:"Check the original source, date and evidence before sharing."},{q:"Should you share an OTP with someone who asks for it?",a:["Yes, if they sound official","Only with online friends","No, never share an OTP"],c:2,e:"An OTP is private. Never share it with anyone."},{q:"What is a safe response to online bullying?",a:["Retaliate with insults","Block/report and tell a trusted adult","Share private details publicly"],c:1,e:"Avoid retaliation, use block/report tools and seek trusted support."}];
-let qi=0,score=0,answered=false;
-function showQ(){answered=false;$('#question').textContent=questions[qi].q;$('#answers').innerHTML='';questions[qi].a.forEach((a,i)=>{const l=document.createElement('label');l.style.display='block';l.style.padding='8px';const r=document.createElement('input');r.type='radio';r.name='answer';r.value=i;r.style.width='auto';l.append(r,document.createTextNode(' '+a));$('#answers').append(l)});$('#feedback').textContent='';$('#nextQ').textContent=qi===questions.length-1?'Restart quiz':'Next question'}
-$('#answers').addEventListener('change',e=>{if(e.target.name!=='answer'||answered)return;answered=true;const ok=Number(e.target.value)===questions[qi].c;if(ok)score++;$('#feedback').textContent=(ok?'Correct! ':'Not quite. ')+questions[qi].e;$('#score').textContent='Questions answered correctly: '+score;});
-$('#nextQ').addEventListener('click',()=>{if(qi===questions.length-1){qi=0;score=0;$('#score').textContent='Questions answered correctly: 0'}else qi++;showQ()});showQ();
-let tasks=[];try{tasks=JSON.parse(localStorage.getItem('hfa_tasks_v14')||'[]')}catch(e){tasks=[]}
-function saveTasks(){try{localStorage.setItem('hfa_tasks_v14',JSON.stringify(tasks))}catch(e){}renderTasks()}
-function renderTasks(){const box=$('#tasks');box.innerHTML='';if(!tasks.length){box.innerHTML='<p class="muted">No tasks yet. Add your first task above.</p>';return}tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task';const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.style.width='auto';c.addEventListener('change',()=>{tasks[i].done=c.checked;saveTasks()});const s=document.createElement('span');s.textContent=t.text;if(t.done)s.className='done';const d=document.createElement('button');d.className='secondary';d.textContent='Delete';d.addEventListener('click',()=>{tasks.splice(i,1);saveTasks()});row.append(c,s,d);box.append(row)})}
-$('#addTask').addEventListener('click',()=>{const v=$('#taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});$('#taskInput').value='';saveTasks()});$('#clearTasks').addEventListener('click',()=>{if(confirm('Delete all study tasks saved in this browser?')){tasks=[];saveTasks()}});renderTasks();
+function sendChat(){let i=document.getElementById('chatInput'),q=i.value.trim();if(!q)return;let box=document.getElementById('chatbox');let u=document.createElement('div');u.className='msg user';u.textContent=q;box.appendChild(u);let b=document.createElement('div');b.className='msg bot';b.textContent=answer(q);box.appendChild(b);i.value='';box.scrollTop=box.scrollHeight}
+const questions=[{q:"Which information should you never share with strangers?",a:["OTP and home address","Favourite subject","A public book title"],c:0},{q:"What should you do before sharing a surprising news post?",a:["Forward quickly","Check its source and date","Trust the headline only"],c:1},{q:"What is a respectful online response?",a:["Insult back","Share someone's private info","Disagree politely"],c:2}];
+function renderQuiz(){let root=document.getElementById('quiz');root.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+(i+1)+'. '+q.q+'</h3>';q.a.forEach((a,j)=>{let l=document.createElement('label');l.className='option';l.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'"> '+a;d.appendChild(l)});root.appendChild(d)})}
+function checkQuiz(){let score=0,done=0;questions.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v){done++;if(+v.value===q.c)score++}});document.getElementById('quizResult').textContent=done<3?'Please answer all 3 questions first.':`Your score: ${score}/3. ${score===3?'Excellent work!':'Good practice—review the safety tips and try again.'}`}
+function resetQuiz(){document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);document.getElementById('quizResult').textContent=''}
+renderQuiz();
+const KEY='hfa_tasks_v15';
+function getTasks(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveTasks(t){localStorage.setItem(KEY,JSON.stringify(t));renderTasks()}
+function addTask(){let i=document.getElementById('taskInput'),v=i.value.trim();if(!v)return;let t=getTasks();t.push({text:v,done:false});saveTasks(t);i.value=''}
+function toggleTask(n){let t=getTasks();t[n].done=!t[n].done;saveTasks(t)}
+function deleteTask(n){let t=getTasks();t.splice(n,1);saveTasks(t)}
+function clearTasks(){if(confirm('Delete all planner tasks?'))saveTasks([])}
+function renderTasks(){let root=document.getElementById('taskList');root.innerHTML='';getTasks().forEach((t,n)=>{let d=document.createElement('div');d.className='task';let c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.style.width='auto';c.onchange=()=>toggleTask(n);let s=document.createElement('span');s.textContent=t.text;s.className=t.done?'done':'';let b=document.createElement('button');b.className='secondary';b.textContent='Delete';b.onclick=()=>deleteTask(n);d.append(c,s,b);root.appendChild(d)})}
+renderTasks();
 </script>
 </body></html>
