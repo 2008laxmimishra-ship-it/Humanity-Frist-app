@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b82">
+  <meta name="description" content="Humanity First AI — Intelligence with Humanity">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Humanity First AI</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#172554;background:#eef4ff}
+    *{box-sizing:border-box}body{margin:0}
+    header{padding:22px 17px 20px;background:linear-gradient(135deg,#102f70,#2563eb);color:#fff;border-radius:0 0 24px 24px}
+    .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:22px;margin:0}header p{margin:9px 0 0;color:#dbeafe}
+    button{font:inherit;cursor:pointer}
+    .lang,.install{border:0;border-radius:20px;padding:9px 13px;font-weight:700;background:#fff;color:#174ea6}
+    nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:2}
+    nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 14px;background:#e5edff;color:#174ea6;font-weight:650}
+    nav button.active{background:#174ea6;color:#fff}
+    main{max-width:700px;margin:auto;padding:15px}
+    .page{display:none}.page.active{display:block}
+    .card{background:#fff;border-radius:17px;padding:18px;margin:0 0 14px;box-shadow:0 4px 15px #1e3a8a12}
+    .hero{background:linear-gradient(135deg,#dceaff,#f7f9ff);border:1px solid #d7e5ff}
+    h2{margin:0 0 10px;color:#174ea6;font-size:20px}h3{color:#174ea6}
+    p{line-height:1.5}.muted{font-size:13px;color:#64748b}
+    .primary{background:#174ea6;color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:700}
+    input,textarea{width:100%;padding:12px;border:1px solid #c5d5ef;border-radius:10px;margin:7px 0 11px;font:inherit;background:#fff}
+    textarea{resize:vertical}.output{white-space:pre-wrap;background:#eff5ff;border-radius:11px;padding:13px;margin-top:12px;min-height:48px;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tile{background:#f2f6ff;border-radius:12px;padding:13px}.tile b{display:block;margin:5px 0}
+    .rowtask{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #e5eaf4}
+    .rowtask input{width:auto;margin:0}.rowtask span{overflow-wrap:anywhere}
+    footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
+    .note{border-left:4px solid #60a5fa;padding:10px 12px;background:#f4f8ff;border-radius:7px}
+    @media(max-width:390px){.grid{grid-template-columns:1fr}h1{font-size:19px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="headrow">
+    <h1>🌍 Humanity First AI</h1>
+    <div style="display:flex;gap:7px">
+      <button class="lang" id="langBtn" type="button">हिन्दी</button>
+      <button class="install" id="installBtn" type="button" hidden>Install</button>
+    </div>
+  </div>
+  <p id="tagline">Intelligence with Humanity</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="chat">AI Chat</button>
+  <button data-page="safety">Safety</button>
+  <button data-page="learning">Learning</button>
+  <button data-page="planner">Planner</button>
+</nav>
+
+<main>
+<section class="page active" id="home">
+  <div class="card hero">
+    <h2 data-en="Welcome to Humanity First AI" data-hi="Humanity First AI mein swagat hai">Welcome to Humanity First AI</h2>
+    <p data-en="Technology should support people, protect privacy and make learning more accessible." data-hi="Technology ko logon ki madad, privacy ki suraksha aur learning ko aasaan banana chahiye.">Technology should support people, protect privacy and make learning more accessible.</p>
+    <button class="primary" data-go="chat" data-en="Try AI Demo" data-hi="AI Demo aazmayein">Try AI Demo</button>
+  </div>
+  <div class="card">
+    <h2 data-en="Five Safety Principles" data-hi="Paanch Safety Principles">Five Safety Principles</h2>
+    <div class="grid">
+      <div class="tile">🛡️ <b data-en="Child Safety" data-hi="Bachchon ki suraksha">Child Safety</b><span class="muted" data-en="Age-aware protection" data-hi="Umar ke hisaab se suraksha">Age-aware protection</span></div>
+      <div class="tile">🔐 <b data-en="Privacy" data-hi="Privacy">Privacy</b><span class="muted" data-en="Respect personal data" data-hi="Personal data ka samman">Respect personal data</span></div>
+      <div class="tile">🔎 <b data-en="Truth" data-hi="Sach aur jaanch">Truth</b><span class="muted" data-en="Check important claims" data-hi="Zaroori daawon ki jaanch">Check important claims</span></div>
+      <div class="tile">⚖️ <b data-en="Fairness" data-hi="Nishpakshata">Fairness</b><span class="muted" data-en="Respect everyone" data-hi="Sabka samman">Respect everyone</span></div>
+    </div>
+    <div class="tile" style="margin-top:10px">💙 <b data-en="Responsible Responses" data-hi="Zimmedaar jawab">Responsible Responses</b><span class="muted" data-en="Help without promising perfect safety" data-hi="Madad karein, perfect safety ka vaada nahi">Help without promising perfect safety</span></div>
+  </div>
+  <div class="card">
+    <h2 data-en="Our Mission" data-hi="Hamara mission">Our Mission</h2>
+    <p data-en="Build responsible technology that supports education, kindness, privacy and human welfare." data-hi="Aisi zimmedaar technology banana jo education, daya, privacy aur insani bhalai ko badhava de.">Build responsible technology that supports education, kindness, privacy and human welfare.</p>
+  </div>
+</section>
+
+<section class="page" id="chat">
+  <div class="card">
+    <h2 data-en="🤖 AI Chat Demo" data-hi="🤖 AI Chat Demo">🤖 AI Chat Demo</h2>
+    <p class="muted" data-en="Offline rule-based demonstration only. It is not connected to a real AI model." data-hi="Yeh sirf offline rule-based demo hai. Real AI model se connected nahi hai.">Offline rule-based demonstration only. It is not connected to a real AI model.</p>
+    <label for="message" data-en="Your message" data-hi="Aapka message">Your message</label>
+    <textarea id="message" rows="3" placeholder="Ask something..."></textarea>
+    <button class="primary" id="sendBtn" data-en="Send" data-hi="Bhejein">Send</button>
+    <div class="output" id="chatOutput" aria-live="polite">Your demo response will appear here.</div>
+  </div>
+</section>
+
+<section class="page" id="safety">
+  <div class="card">
+    <h2 data-en="🛡️ Safety Dashboard" data-hi="🛡️ Safety Dashboard">🛡️ Safety Dashboard</h2>
+    <div class="note" data-en="If an online situation feels unsafe, stop engaging and speak with a trusted adult." data-hi="Agar online situation unsafe lage, baat rok dein aur kisi bharosemand bade se baat karein.">If an online situation feels unsafe, stop engaging and speak with a trusted adult.</div>
+    <div class="rowtask">🔐 <span data-en="Never share passwords or OTPs." data-hi="Password ya OTP kabhi share na karein.">Never share passwords or OTPs.</span></div>
+    <div class="rowtask">👤 <span data-en="Do not give strangers your address or phone number." data-hi="Anjaan logon ko apna address ya phone number na dein.">Do not give strangers your address or phone number.</span></div>
+    <div class="rowtask">🔎 <span data-en="Check important news with reliable independent sources." data-hi="Zaroori khabar ko bharosemand alag sources se check karein.">Check important news with reliable independent sources.</span></div>
+    <div class="rowtask">⚖️ <span data-en="Disagree respectfully; do not bully or discriminate." data-hi="Asahmati izzat se rakhein; bullying ya bhedbhaav na karein.">Disagree respectfully; do not bully or discriminate.</span></div>
+  </div>
+</section>
+
+<section class="page" id="learning">
+  <div class="card">
+    <h2 data-en="📚 Learning Assistant" data-hi="📚 Learning Assistant">📚 Learning Assistant</h2>
+    <label for="topic" data-en="Topic to explore" data-hi="Seekhne ka topic">Topic to explore</label>
+    <input id="topic" placeholder="e.g. Solar System">
+    <button class="primary" id="learnBtn" data-en="Explore" data-hi="Explore karein">Explore</button>
+    <div class="output" id="learnOutput" aria-live="polite"></div>
+    <p class="muted" data-en="Demo only: it does not search the web or generate a real lesson." data-hi="Sirf demo: yeh web search ya asli lesson generate nahi karta.">Demo only: it does not search the web or generate a real lesson.</p>
+  </div>
+</section>
+
+<section class="page" id="planner">
+  <div class="card">
+    <h2 data-en="🗓️ Study Planner" data-hi="🗓️ Study Planner">🗓️ Study Planner</h2>
+    <label for="taskInput" data-en="New study task" data-hi="Naya study task">New study task</label>
+    <input id="taskInput" placeholder="e.g. Revise science notes">
+    <button class="primary" id="addTaskBtn" data-en="Add task" data-hi="Task jodein">Add task</button>
+    <div id="taskList"></div>
+    <p class="muted" data-en="Tasks stay only until you close or refresh this page. They are not uploaded." data-hi="Tasks sirf tab tak rahenge jab tak page khula hai. Yeh upload nahi hote.">Tasks stay only until you close or refresh this page. They are not uploaded.</p>
+  </div>
+</section>
+</main>
+
+<footer>Humanity First AI • Prototype v1.3<br>Intelligence with Humanity 💙</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+let lang = "en";
+const words = {
+ en: {
+  empty:"Please type a message.",
+  password:"🔐 Never share your password or OTP. If you shared one, tell a trusted adult and secure your account.",
+  stranger:"🛡️ Protect your personal information. Don't share your address or phone number with strangers. Ask a trusted adult for help if someone pressures you.",
+  study:"📚 Break your work into small tasks. Focus on one topic at a time and take short breaks.",
+  news:"🔎 Check the original source and compare reliable independent sources before forwarding a claim.",
+  fallback:"💙 Thanks for your question. This is a demo and is not connected to a real AI model.",
+  topicEmpty:"Please enter a topic.",
+  topicStart:"📖 Learning topic: ",
+  topicTip:"\n\nLearning tip: Find a simple definition, understand the main ideas, then write three questions to explore.",
+  taskEmpty:"Please enter a task.",
+  chatPlaceholder:"Ask something...",
+  topicPlaceholder:"e.g. Solar System",
+  taskPlaceholder:"e.g. Revise science notes",
+  initial:"Your demo response will appear here."
+ },
+ hi: {
+  empty:"Pehle apna message likhein.",
+  password:"🔐 Apna password ya OTP kisi ko na dein. Agar share kiya hai, toh bharosemand bade ko batayein aur account secure karein.",
+  stranger:"🛡️ Apni personal information surakshit rakhein. Anjaan logon ko address ya phone number na dein. Pressure mehsoos ho toh bharosemand bade se madad lein.",
+  study:"📚 Padhai ko chhote tasks mein baantein. Ek baar mein ek topic par focus karein aur chhote breaks lein.",
+  news:"🔎 Koi khabar forward karne se pehle original source aur bharosemand independent sources check karein.",
+  fallback:"💙 Sawal poochhne ke liye dhanyavaad. Yeh demo hai, real AI model se connected nahi.",
+  topicEmpty:"Pehle ek topic likhein.",
+  topicStart:"📖 Learning topic: ",
+  topicTip:"\n\nLearning tip: Saral definition samjhein, main ideas seekhein aur topic par teen sawal likhein.",
+  taskEmpty:"Pehle ek task likhein.",
+  chatPlaceholder:"Apna sawal likhein...",
+  topicPlaceholder:"Jaise: Solar System",
+  taskPlaceholder:"Jaise: Science notes revise karein",
+  initial:"Aapka demo jawab yahan dikhega."
+ }
+};
+function setPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.go)));
+
+$("#langBtn").addEventListener("click",()=>{
+ lang=lang==="en"?"hi":"en";
+ document.documentElement.lang=lang;
+ $("#langBtn").textContent=lang==="en"?"हिन्दी":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ $("#message").placeholder=words[lang].chatPlaceholder;
+ $("#topic").placeholder=words[lang].topicPlaceholder;
+ $("#taskInput").placeholder=words[lang].taskPlaceholder;
+ $("#chatOutput").textContent=words[lang].initial;
+});
+$("#sendBtn").addEventListener("click",()=>{
+ const msg=$("#message").value.trim().toLowerCase(), w=words[lang];
+ let answer=w.fallback;
+ if(!msg) answer=w.empty;
+ else if(/password|otp|पासवर्ड/.test(msg)) answer=w.password;
+ else if(/address|stranger|अजनबी|पता/.test(msg)) answer=w.stranger;
+ else if(/study|homework|पढ़ाई|होमवर्क/.test(msg)) answer=w.study;
+ else if(/fake|news|खबर|समाचार/.test(msg)) answer=w.news;
+ $("#chatOutput").textContent=answer;
+});
+$("#learnBtn").addEventListener("click",()=>{
+ const topic=$("#topic").value.trim();
+ $("#learnOutput").textContent=topic?words[lang].topicStart+topic+words[lang].topicTip:words[lang].topicEmpty;
+});
+$("#addTaskBtn").addEventListener("click",()=>{
+ const input=$("#taskInput"), value=input.value.trim();
+ if(!value){alert(words[lang].taskEmpty);return;}
+ const row=document.createElement("label"); row.className="rowtask";
+ const check=document.createElement("input"); check.type="checkbox";
+ const text=document.createElement("span"); text.textContent=value;
+ check.addEventListener("change",()=>text.style.textDecoration=check.checked?"line-through":"none");
+ row.append(check,text); $("#taskList").append(row); input.value="";
+});
+
+let installPrompt;
+const installBtn=$("#installBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault(); installPrompt=event; installBtn.hidden=false;
+});
+installBtn.addEventListener("click",async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt=null; installBtn.hidden=true;
+});
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
