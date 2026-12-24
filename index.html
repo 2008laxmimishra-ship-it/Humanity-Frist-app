@@ -1,224 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#123b82">
-  <meta name="description" content="Humanity First AI — Intelligence with Humanity">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <title>Humanity First AI</title>
-  <style>
-    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#172554;background:#eef4ff}
-    *{box-sizing:border-box}body{margin:0}
-    header{padding:22px 17px 20px;background:linear-gradient(135deg,#102f70,#2563eb);color:#fff;border-radius:0 0 24px 24px}
-    .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    h1{font-size:22px;margin:0}header p{margin:9px 0 0;color:#dbeafe}
-    button{font:inherit;cursor:pointer}
-    .lang,.install{border:0;border-radius:20px;padding:9px 13px;font-weight:700;background:#fff;color:#174ea6}
-    nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:2}
-    nav button{white-space:nowrap;border:0;border-radius:20px;padding:10px 14px;background:#e5edff;color:#174ea6;font-weight:650}
-    nav button.active{background:#174ea6;color:#fff}
-    main{max-width:700px;margin:auto;padding:15px}
-    .page{display:none}.page.active{display:block}
-    .card{background:#fff;border-radius:17px;padding:18px;margin:0 0 14px;box-shadow:0 4px 15px #1e3a8a12}
-    .hero{background:linear-gradient(135deg,#dceaff,#f7f9ff);border:1px solid #d7e5ff}
-    h2{margin:0 0 10px;color:#174ea6;font-size:20px}h3{color:#174ea6}
-    p{line-height:1.5}.muted{font-size:13px;color:#64748b}
-    .primary{background:#174ea6;color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:700}
-    input,textarea{width:100%;padding:12px;border:1px solid #c5d5ef;border-radius:10px;margin:7px 0 11px;font:inherit;background:#fff}
-    textarea{resize:vertical}.output{white-space:pre-wrap;background:#eff5ff;border-radius:11px;padding:13px;margin-top:12px;min-height:48px;line-height:1.5}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .tile{background:#f2f6ff;border-radius:12px;padding:13px}.tile b{display:block;margin:5px 0}
-    .rowtask{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #e5eaf4}
-    .rowtask input{width:auto;margin:0}.rowtask span{overflow-wrap:anywhere}
-    footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
-    .note{border-left:4px solid #60a5fa;padding:10px 12px;background:#f4f8ff;border-radius:7px}
-    @media(max-width:390px){.grid{grid-template-columns:1fr}h1{font-size:19px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1457a6">
+<title>Humanity First AI — v1.4</title>
+<style>
+:root{--blue:#1457a6;--blue2:#2878d0;--bg:#f3f7fc;--card:#fff;--ink:#17263b;--muted:#64748b;--line:#dce6f2;--green:#147d55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#104987,#2878d0);color:white;padding:24px 18px 20px}
+.wrap{max-width:850px;margin:auto}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#e5f0ff}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 13px;color:var(--ink);font-weight:650}
+nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+main{max-width:850px;margin:18px auto;padding:0 14px 35px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 14px;box-shadow:0 3px 12px #16365b0a}
+h2{font-size:21px;margin:0 0 9px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+button,.btn{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:700}
+.secondary{background:#eef5ff;color:var(--blue);border:1px solid #cfe0f6;border-radius:10px;padding:10px 13px;font-weight:650}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8e7;border-radius:10px;font:inherit;background:#fff;color:var(--ink);margin:5px 0 10px}
+textarea{min-height:85px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.chatlog{display:flex;flex-direction:column;gap:9px;margin:12px 0;max-height:330px;overflow:auto}
+.msg{padding:10px 12px;border-radius:13px;max-width:92%;white-space:pre-wrap}.user{align-self:flex-end;background:#e1efff}.bot{align-self:flex-start;background:#f0f4f8}
+.pill{display:inline-block;background:#e8f2ff;color:#1457a6;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+ul{padding-left:21px}li{margin:6px 0}.task{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.task span{flex:1}.done{text-decoration:line-through;color:var(--muted)}
+.notice{border-left:4px solid #e1a12b;background:#fff8e8;padding:11px 13px;border-radius:8px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){header{padding:30px 24px}main{padding:0 20px 40px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="headrow">
-    <h1>🌍 Humanity First AI</h1>
-    <div style="display:flex;gap:7px">
-      <button class="lang" id="langBtn" type="button">हिन्दी</button>
-      <button class="install" id="installBtn" type="button" hidden>Install</button>
-    </div>
-  </div>
-  <p id="tagline">Intelligence with Humanity</p>
-</header>
-
+<header><div class="wrap"><h1>Humanity First AI</h1><p>Intelligence with Humanity. · Version 1.4</p></div></header>
 <nav aria-label="Main navigation">
-  <button class="active" data-page="home">Home</button>
-  <button data-page="chat">AI Chat</button>
-  <button data-page="safety">Safety</button>
-  <button data-page="learning">Learning</button>
-  <button data-page="planner">Planner</button>
+<button class="active" data-tab="home">Home</button><button data-tab="chat">AI Chat</button><button data-tab="safety">Safety</button><button data-tab="learn">Learning</button><button data-tab="planner">Study Planner</button><button data-tab="privacy">Privacy</button>
 </nav>
-
 <main>
-<section class="page active" id="home">
-  <div class="card hero">
-    <h2 data-en="Welcome to Humanity First AI" data-hi="Humanity First AI mein swagat hai">Welcome to Humanity First AI</h2>
-    <p data-en="Technology should support people, protect privacy and make learning more accessible." data-hi="Technology ko logon ki madad, privacy ki suraksha aur learning ko aasaan banana chahiye.">Technology should support people, protect privacy and make learning more accessible.</p>
-    <button class="primary" data-go="chat" data-en="Try AI Demo" data-hi="AI Demo aazmayein">Try AI Demo</button>
-  </div>
-  <div class="card">
-    <h2 data-en="Five Safety Principles" data-hi="Paanch Safety Principles">Five Safety Principles</h2>
-    <div class="grid">
-      <div class="tile">🛡️ <b data-en="Child Safety" data-hi="Bachchon ki suraksha">Child Safety</b><span class="muted" data-en="Age-aware protection" data-hi="Umar ke hisaab se suraksha">Age-aware protection</span></div>
-      <div class="tile">🔐 <b data-en="Privacy" data-hi="Privacy">Privacy</b><span class="muted" data-en="Respect personal data" data-hi="Personal data ka samman">Respect personal data</span></div>
-      <div class="tile">🔎 <b data-en="Truth" data-hi="Sach aur jaanch">Truth</b><span class="muted" data-en="Check important claims" data-hi="Zaroori daawon ki jaanch">Check important claims</span></div>
-      <div class="tile">⚖️ <b data-en="Fairness" data-hi="Nishpakshata">Fairness</b><span class="muted" data-en="Respect everyone" data-hi="Sabka samman">Respect everyone</span></div>
-    </div>
-    <div class="tile" style="margin-top:10px">💙 <b data-en="Responsible Responses" data-hi="Zimmedaar jawab">Responsible Responses</b><span class="muted" data-en="Help without promising perfect safety" data-hi="Madad karein, perfect safety ka vaada nahi">Help without promising perfect safety</span></div>
-  </div>
-  <div class="card">
-    <h2 data-en="Our Mission" data-hi="Hamara mission">Our Mission</h2>
-    <p data-en="Build responsible technology that supports education, kindness, privacy and human welfare." data-hi="Aisi zimmedaar technology banana jo education, daya, privacy aur insani bhalai ko badhava de.">Build responsible technology that supports education, kindness, privacy and human welfare.</p>
-  </div>
+<section id="home" class="panel active">
+<div class="card"><span class="pill">Human welfare</span><span class="pill">Child safety</span><span class="pill">Privacy</span><h2>Welcome to Humanity First AI</h2><p>A learning-focused demo designed around kindness, safety, fairness and responsible information.</p><p class="muted">Choose a section above to explore the prototype.</p></div>
+<div class="card"><h3>Our five safety principles</h3><ul><li>Child Safety</li><li>Privacy Protection</li><li>Truth & Verification</li><li>Fairness & Respect</li><li>Responsible Responses</li></ul></div>
+<div class="notice"><b>Prototype notice:</b> This is a static demo. Chat replies are rule-based examples, not generated by a real AI model. It does not monitor social media or provide emergency services.</div>
 </section>
-
-<section class="page" id="chat">
-  <div class="card">
-    <h2 data-en="🤖 AI Chat Demo" data-hi="🤖 AI Chat Demo">🤖 AI Chat Demo</h2>
-    <p class="muted" data-en="Offline rule-based demonstration only. It is not connected to a real AI model." data-hi="Yeh sirf offline rule-based demo hai. Real AI model se connected nahi hai.">Offline rule-based demonstration only. It is not connected to a real AI model.</p>
-    <label for="message" data-en="Your message" data-hi="Aapka message">Your message</label>
-    <textarea id="message" rows="3" placeholder="Ask something..."></textarea>
-    <button class="primary" id="sendBtn" data-en="Send" data-hi="Bhejein">Send</button>
-    <div class="output" id="chatOutput" aria-live="polite">Your demo response will appear here.</div>
-  </div>
+<section id="chat" class="panel">
+<div class="card"><h2>Smart Demo AI Chat</h2><p class="muted">Ask a general question. This demo uses simple topic rules and does not send your message to a server.</p>
+<div class="chatlog" id="chatlog"><div class="msg bot">Hello! I’m the Humanity First AI demo. You can ask about online safety, privacy, misinformation, studying or respectful communication.</div></div>
+<label for="chatinput">Your message</label><textarea id="chatinput" placeholder="Type a question…"></textarea><div class="row"><button class="primary" id="send">Send message</button><button class="secondary" id="clearChat">Clear chat</button></div>
+<p class="muted">Please do not enter passwords, OTPs, addresses, phone numbers or other private information.</p></div>
 </section>
-
-<section class="page" id="safety">
-  <div class="card">
-    <h2 data-en="🛡️ Safety Dashboard" data-hi="🛡️ Safety Dashboard">🛡️ Safety Dashboard</h2>
-    <div class="note" data-en="If an online situation feels unsafe, stop engaging and speak with a trusted adult." data-hi="Agar online situation unsafe lage, baat rok dein aur kisi bharosemand bade se baat karein.">If an online situation feels unsafe, stop engaging and speak with a trusted adult.</div>
-    <div class="rowtask">🔐 <span data-en="Never share passwords or OTPs." data-hi="Password ya OTP kabhi share na karein.">Never share passwords or OTPs.</span></div>
-    <div class="rowtask">👤 <span data-en="Do not give strangers your address or phone number." data-hi="Anjaan logon ko apna address ya phone number na dein.">Do not give strangers your address or phone number.</span></div>
-    <div class="rowtask">🔎 <span data-en="Check important news with reliable independent sources." data-hi="Zaroori khabar ko bharosemand alag sources se check karein.">Check important news with reliable independent sources.</span></div>
-    <div class="rowtask">⚖️ <span data-en="Disagree respectfully; do not bully or discriminate." data-hi="Asahmati izzat se rakhein; bullying ya bhedbhaav na karein.">Disagree respectfully; do not bully or discriminate.</span></div>
-  </div>
+<section id="safety" class="panel">
+<div class="card"><h2>Safety Dashboard</h2><h3>Child online safety</h3><p>Do not share your home address, school details, passwords, OTPs or private photos with strangers. If someone pressures or threatens you, stop replying, block/report them and speak with a trusted adult.</p><h3>Privacy protection</h3><p>Use unique passwords, enable two-step verification where available, and check app permissions. Never share a verification code with anyone.</p><h3>Fake-news awareness</h3><p>Check the original source, date, author and supporting evidence. Compare reliable independent sources. If unsure, do not forward it as fact.</p><h3>Cyberbullying support</h3><p>Save relevant evidence safely, avoid retaliating, use block/report tools and tell a trusted adult or responsible support person.</p></div>
 </section>
-
-<section class="page" id="learning">
-  <div class="card">
-    <h2 data-en="📚 Learning Assistant" data-hi="📚 Learning Assistant">📚 Learning Assistant</h2>
-    <label for="topic" data-en="Topic to explore" data-hi="Seekhne ka topic">Topic to explore</label>
-    <input id="topic" placeholder="e.g. Solar System">
-    <button class="primary" id="learnBtn" data-en="Explore" data-hi="Explore karein">Explore</button>
-    <div class="output" id="learnOutput" aria-live="polite"></div>
-    <p class="muted" data-en="Demo only: it does not search the web or generate a real lesson." data-hi="Sirf demo: yeh web search ya asli lesson generate nahi karta.">Demo only: it does not search the web or generate a real lesson.</p>
-  </div>
+<section id="learn" class="panel">
+<div class="card"><h2>Learning Assistant</h2><p>Try this short knowledge check. Select an answer and check it.</p><div id="quiz"><h3 id="question"></h3><div id="answers"></div><p id="feedback" class="muted" aria-live="polite"></p><button class="primary" id="nextQ">Next question</button></div><p class="muted" id="score">Questions answered correctly: 0</p></div>
 </section>
-
-<section class="page" id="planner">
-  <div class="card">
-    <h2 data-en="🗓️ Study Planner" data-hi="🗓️ Study Planner">🗓️ Study Planner</h2>
-    <label for="taskInput" data-en="New study task" data-hi="Naya study task">New study task</label>
-    <input id="taskInput" placeholder="e.g. Revise science notes">
-    <button class="primary" id="addTaskBtn" data-en="Add task" data-hi="Task jodein">Add task</button>
-    <div id="taskList"></div>
-    <p class="muted" data-en="Tasks stay only until you close or refresh this page. They are not uploaded." data-hi="Tasks sirf tab tak rahenge jab tak page khula hai. Yeh upload nahi hote.">Tasks stay only until you close or refresh this page. They are not uploaded.</p>
-  </div>
+<section id="planner" class="panel">
+<div class="card"><h2>Study Planner</h2><p class="muted">Tasks are saved only in this browser on this device using local storage. Clearing browser data may erase them.</p><label for="taskInput">New study task</label><input id="taskInput" placeholder="e.g. Revise science chapter 2"><button class="primary" id="addTask">Add task</button><div id="tasks"></div><button class="secondary" id="clearTasks">Delete all tasks</button></div>
+</section>
+<section id="privacy" class="panel">
+<div class="card"><h2>Privacy & Transparency</h2><ul><li>This prototype does not create accounts.</li><li>Chat messages stay in the current page and are not saved by this demo.</li><li>Study tasks are stored locally in this browser only.</li><li>Do not enter sensitive personal information.</li><li>No social-media accounts are connected or monitored.</li></ul><div class="notice">A public website means its pages and code can be viewed by others. Never place private information, passwords or API keys in the website files.</div></div>
 </section>
 </main>
-
-<footer>Humanity First AI • Prototype v1.3<br>Intelligence with Humanity 💙</footer>
-
+<footer>Humanity First AI v1.4 · Intelligence with Humanity</footer>
 <script>
-const $ = s => document.querySelector(s);
-let lang = "en";
-const words = {
- en: {
-  empty:"Please type a message.",
-  password:"🔐 Never share your password or OTP. If you shared one, tell a trusted adult and secure your account.",
-  stranger:"🛡️ Protect your personal information. Don't share your address or phone number with strangers. Ask a trusted adult for help if someone pressures you.",
-  study:"📚 Break your work into small tasks. Focus on one topic at a time and take short breaks.",
-  news:"🔎 Check the original source and compare reliable independent sources before forwarding a claim.",
-  fallback:"💙 Thanks for your question. This is a demo and is not connected to a real AI model.",
-  topicEmpty:"Please enter a topic.",
-  topicStart:"📖 Learning topic: ",
-  topicTip:"\n\nLearning tip: Find a simple definition, understand the main ideas, then write three questions to explore.",
-  taskEmpty:"Please enter a task.",
-  chatPlaceholder:"Ask something...",
-  topicPlaceholder:"e.g. Solar System",
-  taskPlaceholder:"e.g. Revise science notes",
-  initial:"Your demo response will appear here."
- },
- hi: {
-  empty:"Pehle apna message likhein.",
-  password:"🔐 Apna password ya OTP kisi ko na dein. Agar share kiya hai, toh bharosemand bade ko batayein aur account secure karein.",
-  stranger:"🛡️ Apni personal information surakshit rakhein. Anjaan logon ko address ya phone number na dein. Pressure mehsoos ho toh bharosemand bade se madad lein.",
-  study:"📚 Padhai ko chhote tasks mein baantein. Ek baar mein ek topic par focus karein aur chhote breaks lein.",
-  news:"🔎 Koi khabar forward karne se pehle original source aur bharosemand independent sources check karein.",
-  fallback:"💙 Sawal poochhne ke liye dhanyavaad. Yeh demo hai, real AI model se connected nahi.",
-  topicEmpty:"Pehle ek topic likhein.",
-  topicStart:"📖 Learning topic: ",
-  topicTip:"\n\nLearning tip: Saral definition samjhein, main ideas seekhein aur topic par teen sawal likhein.",
-  taskEmpty:"Pehle ek task likhein.",
-  chatPlaceholder:"Apna sawal likhein...",
-  topicPlaceholder:"Jaise: Solar System",
-  taskPlaceholder:"Jaise: Science notes revise karein",
-  initial:"Aapka demo jawab yahan dikhega."
- }
-};
-function setPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')}));
+function reply(t){
+ const s=t.toLowerCase();
+ if(/password|otp|one.time|verification code|पासवर्ड|ओटीपी/.test(s)) return "Privacy tip: Never share your password or OTP with anyone, including someone claiming to be support. If you already shared one, change the password through the official app/site and tell a trusted adult.";
+ if(/address|stranger|unknown person|phone number|घर का पता|अनजान/.test(s)) return "Online safety: Do not share your home address, phone number, school details or live location with strangers. If someone pressures you, stop replying, block/report them and speak with a trusted adult.";
+ if(/fake news|news|rumour|rumor|misinformation|फेक न्यूज़|अफवाह/.test(s)) return "Truth check: Look for the original source, publication date and evidence. Compare at least two reliable independent sources. If you cannot verify it, do not forward it as confirmed fact.";
+ if(/bully|cyberbully|harass|insult|धमकी|बुली/.test(s)) return "You deserve respectful treatment. Avoid retaliating, keep relevant evidence safe, block/report the account and talk to a trusted adult or responsible support person.";
+ if(/study|homework|exam|पढ़ाई|होमवर्क|परीक्षा/.test(s)) return "Study suggestion: Choose one small topic, study for 20–25 minutes, take a short break, then test yourself with 3 questions. Ask a teacher or trusted adult if you feel stuck.";
+ if(/religion|caste|race|community|धर्म|जाति/.test(s)) return "Respect principle: Discuss ideas respectfully, avoid stereotypes and judge people as individuals. Disagreement is okay; harassment or discrimination is not.";
+ if(/hello|hi|नमस्ते|हेलो/.test(s)) return "Hello! How can I help you learn, check information or stay safer online today?";
+ return "Thanks for your question. This demo has limited topic-based replies, so it may not understand everything. Try asking about online safety, privacy, fake news, cyberbullying or study tips. For important decisions, verify information with reliable sources and a trusted adult.";
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.go)));
-
-$("#langBtn").addEventListener("click",()=>{
- lang=lang==="en"?"hi":"en";
- document.documentElement.lang=lang;
- $("#langBtn").textContent=lang==="en"?"हिन्दी":"English";
- document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
- $("#message").placeholder=words[lang].chatPlaceholder;
- $("#topic").placeholder=words[lang].topicPlaceholder;
- $("#taskInput").placeholder=words[lang].taskPlaceholder;
- $("#chatOutput").textContent=words[lang].initial;
-});
-$("#sendBtn").addEventListener("click",()=>{
- const msg=$("#message").value.trim().toLowerCase(), w=words[lang];
- let answer=w.fallback;
- if(!msg) answer=w.empty;
- else if(/password|otp|पासवर्ड/.test(msg)) answer=w.password;
- else if(/address|stranger|अजनबी|पता/.test(msg)) answer=w.stranger;
- else if(/study|homework|पढ़ाई|होमवर्क/.test(msg)) answer=w.study;
- else if(/fake|news|खबर|समाचार/.test(msg)) answer=w.news;
- $("#chatOutput").textContent=answer;
-});
-$("#learnBtn").addEventListener("click",()=>{
- const topic=$("#topic").value.trim();
- $("#learnOutput").textContent=topic?words[lang].topicStart+topic+words[lang].topicTip:words[lang].topicEmpty;
-});
-$("#addTaskBtn").addEventListener("click",()=>{
- const input=$("#taskInput"), value=input.value.trim();
- if(!value){alert(words[lang].taskEmpty);return;}
- const row=document.createElement("label"); row.className="rowtask";
- const check=document.createElement("input"); check.type="checkbox";
- const text=document.createElement("span"); text.textContent=value;
- check.addEventListener("change",()=>text.style.textDecoration=check.checked?"line-through":"none");
- row.append(check,text); $("#taskList").append(row); input.value="";
-});
-
-let installPrompt;
-const installBtn=$("#installBtn");
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault(); installPrompt=event; installBtn.hidden=false;
-});
-installBtn.addEventListener("click",async()=>{
- if(!installPrompt)return;
- installPrompt.prompt();
- await installPrompt.userChoice;
- installPrompt=null; installBtn.hidden=true;
-});
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
+function send(){const input=$('#chatinput'),t=input.value.trim();if(!t)return;const log=$('#chatlog');const u=document.createElement('div');u.className='msg user';u.textContent=t;log.append(u);const a=document.createElement('div');a.className='msg bot';a.textContent=reply(t);log.append(a);input.value='';log.scrollTop=log.scrollHeight;}
+$('#send').addEventListener('click',send);$('#chatinput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('#clearChat').addEventListener('click',()=>{$('#chatlog').innerHTML='<div class="msg bot">Chat cleared. What would you like to explore?</div>'});
+const questions=[{q:"What should you do before forwarding a surprising news claim?",a:["Forward it quickly","Check the source and evidence","Trust the headline only"],c:1,e:"Check the original source, date and evidence before sharing."},{q:"Should you share an OTP with someone who asks for it?",a:["Yes, if they sound official","Only with online friends","No, never share an OTP"],c:2,e:"An OTP is private. Never share it with anyone."},{q:"What is a safe response to online bullying?",a:["Retaliate with insults","Block/report and tell a trusted adult","Share private details publicly"],c:1,e:"Avoid retaliation, use block/report tools and seek trusted support."}];
+let qi=0,score=0,answered=false;
+function showQ(){answered=false;$('#question').textContent=questions[qi].q;$('#answers').innerHTML='';questions[qi].a.forEach((a,i)=>{const l=document.createElement('label');l.style.display='block';l.style.padding='8px';const r=document.createElement('input');r.type='radio';r.name='answer';r.value=i;r.style.width='auto';l.append(r,document.createTextNode(' '+a));$('#answers').append(l)});$('#feedback').textContent='';$('#nextQ').textContent=qi===questions.length-1?'Restart quiz':'Next question'}
+$('#answers').addEventListener('change',e=>{if(e.target.name!=='answer'||answered)return;answered=true;const ok=Number(e.target.value)===questions[qi].c;if(ok)score++;$('#feedback').textContent=(ok?'Correct! ':'Not quite. ')+questions[qi].e;$('#score').textContent='Questions answered correctly: '+score;});
+$('#nextQ').addEventListener('click',()=>{if(qi===questions.length-1){qi=0;score=0;$('#score').textContent='Questions answered correctly: 0'}else qi++;showQ()});showQ();
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('hfa_tasks_v14')||'[]')}catch(e){tasks=[]}
+function saveTasks(){try{localStorage.setItem('hfa_tasks_v14',JSON.stringify(tasks))}catch(e){}renderTasks()}
+function renderTasks(){const box=$('#tasks');box.innerHTML='';if(!tasks.length){box.innerHTML='<p class="muted">No tasks yet. Add your first task above.</p>';return}tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task';const c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.style.width='auto';c.addEventListener('change',()=>{tasks[i].done=c.checked;saveTasks()});const s=document.createElement('span');s.textContent=t.text;if(t.done)s.className='done';const d=document.createElement('button');d.className='secondary';d.textContent='Delete';d.addEventListener('click',()=>{tasks.splice(i,1);saveTasks()});row.append(c,s,d);box.append(row)})}
+$('#addTask').addEventListener('click',()=>{const v=$('#taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});$('#taskInput').value='';saveTasks()});$('#clearTasks').addEventListener('click',()=>{if(confirm('Delete all study tasks saved in this browser?')){tasks=[];saveTasks()}});renderTasks();
 </script>
-</body>
-</html>
+</body></html>
